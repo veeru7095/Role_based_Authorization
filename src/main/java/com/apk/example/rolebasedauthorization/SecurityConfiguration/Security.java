@@ -19,16 +19,15 @@ public class Security {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers("/api/auth/login","/api/auth/register").permitAll()
-
                         .requestMatchers("/api/auth/admin/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/auth/manager/**")
                         .hasRole("MANAGER")
 
-                        .requestMatchers("/api/auth/public/**")
-                        .permitAll()
+                        .requestMatchers("/api/auth/user/**")
+                        .hasRole("user")
+                        .requestMatchers("/api/auth/login","/api/auth/register").permitAll()
 
                         .anyRequest()
                         .authenticated()

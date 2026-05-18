@@ -22,6 +22,7 @@ public class CustomUserDetails implements UserDetailsService {
         UserEntity user=userRepository.findByEmail(username).orElseThrow(
                 () -> new UserNotFound(String.format("user not found with email %s",username))
         );
+
         return new org.springframework.security.core.userdetails.User(
 
                 user.getEmail(),
@@ -30,7 +31,7 @@ public class CustomUserDetails implements UserDetailsService {
 
                 List.of(
                         new SimpleGrantedAuthority(
-                                "ROLE_" + user.getRole()
+                                "ROLE_" + user.getRole().toUpperCase()
                         )
                 )
         );

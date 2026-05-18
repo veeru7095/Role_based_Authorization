@@ -49,4 +49,20 @@ public class UserController {
         return "This is user dash board";
     }
 
+    @GetMapping("/admin/extend")
+    public String extendAdmin(){
+        return "This Is Extended admin page";
+    }
+
+
+    @GetMapping("/manager/extend")
+    public String extendManager(){
+        return "This Is Extended MANAGER page";
+    }
+
+    @GetMapping("user/extend")
+    public String extendUser(){
+        return "This Is Extended USER page";
+    }
+
 }

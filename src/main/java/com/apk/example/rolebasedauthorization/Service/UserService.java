@@ -22,6 +22,7 @@ public class UserService {
 
     public UserDto register(UserDto userDto){
         UserEntity user=modelMapper.map(userDto , UserEntity.class);
+        user.setRole(user.getRole().toUpperCase());
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));
         UserEntity savedUser=userRepository.save(user);
         return modelMapper.map(savedUser , UserDto.class);
